@@ -46,7 +46,7 @@ jobs:
           echo "--- JWT payload (no signature) ---"
           echo "$TOKEN" | cut -d. -f2 | base64 -d 2>/dev/null | jq .
 
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION || 'eu-west-2' }}
